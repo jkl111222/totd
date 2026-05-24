@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1 class="logo">TODO</h1>
+      <span id="count" class="count">0 项未完成</span>
+    </header>
+
+    <div class="input-area">
+      <input type="text" id="titleInput" class="input-title" placeholder="添加新待办..." autofocus>
+      <select id="categorySelect" class="input-category"></select>
+      <div id="priorityGroup" class="priority-group">
+        <button data-priority="high" class="priority-btn">高</button>
+        <button data-priority="medium" class="priority-btn active">中</button>
+        <button data-priority="low" class="priority-btn">低</button>
+      </div>
+      <input type="date" id="dateInput" class="input-date">
+      <button id="addBtn" class="btn-add">添加</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-status">
+        <button data-filter="all" class="filter-btn active">全部</button>
+        <button data-filter="active" class="filter-btn">进行中</button>
+        <button data-filter="completed" class="filter-btn">已完成</button>
+      </div>
+      <select id="filterCategory" class="input-category">
+        <option value="">所有分类</option>
+      </select>
+    </div>
+
+    <ul id="todoList" class="todo-list"></ul>
+
+    <p id="emptyState" class="empty-state">还没有待办事项，添加一条吧</p>
+
+    <footer class="footer">
+      <button id="clearCompleted" class="btn-clear hidden">清除 <span id="completedCount">0</span> 项已完成</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">
+    <span id="toastMsg"></span>
+    <button id="toastUndo" class="toast-undo">撤销</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
