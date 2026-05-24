@@ -196,3 +196,202 @@ function getDueClass(dueDate) {
   if (diffDays <= 1) return ' soon';
   return '';
 }
+
+// ===== Event Handling =====
+
+document.addEventListener('DOMContentLoaded', () => {
+  load();
+  render();
+  bindEvents();
+});
+
+function bindEvents() {
+  document.getElementById('addBtn').addEventListener('click', handleAdd);
+  document.getElementById('titleInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleAdd();
+  });
+
+  document.querySelectorAll('.priority-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  document.getElementById('filterCategory').addEventListener('change', e => {
+    currentCategoryFilter = e.target.value;
+    render();
+  });
+
+  document.getElementById('clearCompleted').addEventListener('click', () => {
+    clearCompleted();
+    render();
+  });
+
+  document.getElementById('todoList').addEventListener('click', e => {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    const id = target.dataset.id;
+
+    switch (action) {
+      case 'toggle':
+        const todo = todos.find(t => t.id === id);
+        if (todo) {
+          updateTodo(id, { completed: !todo.completed });
+          render();
+        }
+        break;
+
+      case 'menu':
+        e.stopPropagation();
+        closeAllMenus();
+        const menu = document.querySelector(`[data-menu="${id}"]`);
+        if (menu) menu.classList.toggle('open');
+        break;
+
+      case 'delete':
+        const todoToDelete = todos.find(t => t.id === id);
+        deleteTodo(id);
+        render();
+        if (todoToDelete) {
+          showUndoToast(todoToDelete);
+        }
+        break;
+
+      case 'edit':
+        closeAllMenus();
+        startEdit(id);
+        break;
+    }
+  });
+
+  document.addEventListener('click', closeAllMenus);
+
+  document.getElementById('categorySelect').addEventListener('change', e => {
+    const val = e.target.value;
+    if (val === '__new__') {
+      const name = prompt('输入新分类名:');
+      if (name && name.trim()) {
+        addCategory(name.trim());
+        render();
+        document.getElementById('categorySelect').value = name.trim();
+      } else {
+        document.getElementById('categorySelect').value = '';
+      }
+    }
+  });
+
+  updateCategorySelectWithNewOption();
+}
+
+function updateCategorySelectWithNewOption() {
+  const select = document.getElementById('categorySelect');
+  const opt = document.createElement('option');
+  opt.value = '__new__';
+  opt.textContent = '+ 新建分类';
+  select.appendChild(opt);
+}
+
+function handleAdd() {
+  const titleInput = document.getElementById('titleInput');
+  const title = titleInput.value.trim();
+  if (!title) return;
+
+  const category = document.getElementById('categorySelect').value;
+  const priorityBtn = document.querySelector('.priority-btn.active');
+  const priority = priorityBtn ? priorityBtn.dataset.priority : 'medium';
+  const dueDate = document.getElementById('dateInput').value;
+
+  addTodo(title, category, priority, dueDate);
+  titleInput.value = '';
+  document.getElementById('dateInput').value = '';
+  titleInput.focus();
+  render();
+}
+
+function startEdit(id) {
+  const todo = todos.find(t => t.id === id);
+  if (!todo) return;
+
+  const li = document.querySelector(`[data-id="${id}"]`).closest('.todo-item');
+  const titleSpan = li.querySelector('.todo-title');
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'todo-title-edit';
+  input.value = todo.title;
+
+  input.addEventListener('blur', () => finishEdit(id, input.value));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') finishEdit(id, input.value);
+    if (e.key === 'Escape') {
+      input.value = todo.title;
+      finishEdit(id, input.value);
+    }
+  });
+
+  titleSpan.replaceWith(input);
+  input.focus();
+  input.select();
+}
+
+function finishEdit(id, newTitle) {
+  const trimmed = newTitle.trim();
+  if (trimmed) {
+    updateTodo(id, { title: trimmed });
+  }
+  render();
+}
+
+function closeAllMenus() {
+  document.querySelectorAll('.todo-menu.open').forEach(m => m.classList.remove('open'));
+}
+
+// Override renderCategoryOptions to include __new__ option
+const originalRenderCategoryOptions = renderCategoryOptions;
+renderCategoryOptions = function() {
+  originalRenderCategoryOptions();
+  updateCategorySelectWithNewOption();
+};
+
+// ===== Toast =====
+
+let undoTimeout = null;
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(undoTimeout);
+  undoTimeout = setTimeout(hideToast, 2000);
+}
+
+function showUndoToast(deletedTodo) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = '已删除: ' + deletedTodo.title;
+  toast.classList.add('show');
+
+  document.getElementById('toastUndo').onclick = () => {
+    todos.push(deletedTodo);
+    save();
+    render();
+    hideToast();
+  };
+
+  clearTimeout(undoTimeout);
+  undoTimeout = setTimeout(hideToast, 3000);
+}
+
+function hideToast() {
+  document.getElementById('toast').classList.remove('show');
+  clearTimeout(undoTimeout);
+}
