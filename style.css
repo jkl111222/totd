@@ -1,0 +1,347 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #fafafa;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+
+.count {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.input-title {
+  flex: 2;
+  min-width: 160px;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input-title:focus {
+  border-color: #111;
+}
+
+.input-category {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+}
+
+.priority-group {
+  display: flex;
+  gap: 0;
+}
+
+.priority-btn {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  color: #999;
+  transition: all 0.15s;
+}
+
+.priority-btn:first-child { border-radius: 6px 0 0 6px; }
+.priority-btn:last-child { border-radius: 0 6px 6px 0; }
+.priority-btn + .priority-btn { border-left: none; }
+
+.priority-btn.active[data-priority="high"] { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+.priority-btn.active[data-priority="medium"] { background: #f39c12; color: #fff; border-color: #f39c12; }
+.priority-btn.active[data-priority="low"] { background: #3498db; color: #fff; border-color: #3498db; }
+
+.input-date {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-add {
+  padding: 10px 20px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-add:hover { background: #333; }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-status {
+  display: flex;
+  gap: 16px;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.filter-btn.active { color: #111; font-weight: 500; }
+.filter-btn:hover { color: #111; }
+
+/* Todo List */
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.todo-item.completed {
+  opacity: 0.5;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #ddd;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.todo-checkbox.checked {
+  background: #4caf50;
+  border-color: #4caf50;
+  color: #fff;
+  font-size: 11px;
+}
+
+.todo-title {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-title-edit {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-dot.high { background: #e74c3c; }
+.priority-dot.medium { background: #f39c12; }
+.priority-dot.low { background: #3498db; }
+
+.todo-category {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.todo-due {
+  font-size: 12px;
+  flex-shrink: 0;
+  color: #999;
+}
+
+.todo-due.overdue { color: #e74c3c; }
+.todo-due.soon { color: #f39c12; }
+
+.todo-actions {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.todo-menu-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #ccc;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.todo-menu-btn:hover { color: #666; }
+
+.todo-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  z-index: 10;
+  min-width: 80px;
+}
+
+.todo-menu.open { display: block; }
+
+.todo-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  color: #333;
+}
+
+.todo-menu button:hover { background: #f5f5f5; }
+.todo-menu button:first-child { border-radius: 6px 6px 0 0; }
+.todo-menu button:last-child { border-radius: 0 0 6px 6px; }
+
+.todo-menu button.danger { color: #e74c3c; }
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  color: #bbb;
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+.empty-state.hidden { display: none; }
+
+/* Footer */
+.footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.btn-clear {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #bbb;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.btn-clear:hover { color: #e74c3c; }
+.btn-clear.hidden { display: none; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-undo {
+  background: none;
+  border: none;
+  color: #4fc3f7;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
